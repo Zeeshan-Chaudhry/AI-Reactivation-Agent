@@ -32,7 +32,7 @@ class ReactivationReasoningFlow(Flow[ReactivationFlowState]):
     @start()
     def load_request(self) -> str:
         mode = self.state.mode
-        payload = self.state.request
+        payload = dict(self.state.request)
         if mode not in {"outbound", "reply"}:
             raise ValueError("Flow mode must be 'outbound' or 'reply'")
         if mode == "outbound":
