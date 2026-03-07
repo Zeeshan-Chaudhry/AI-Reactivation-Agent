@@ -27,7 +27,7 @@ from ai_reactivation_specialist.contracts import (
     SupportTicket,
 )
 from ai_reactivation_specialist.persistence import SQLiteReactivationStore
-from ai_reactivation_specialist.runtime import ConfiguredRuntime
+from ai_reactivation_specialist.runtime import ConfiguredRuntime, UnconfiguredRuntime, build_default_runtime
 
 
 class FakeCRMProvider(CRMProvider):
@@ -318,3 +318,12 @@ def test_configured_runtime_executes_reply_flow_and_threaded_draft(tmp_path: Pat
     assert messaging_provider.reply_requests[0].provider_thread_id == "thread-123"
     assert result.drafts[0].draft_id == "draft-reply-123"
     assert result.crm_updates[1].metadata["status"] == "reply_ready_for_review"
+
+
+def test_build_default_runtime_returns_unconfigured_without_api_key(tmp_path: Path) -> None:
+    runtime = build_default_runtime(
+        composio_api_key=None,
+        store=SQLiteReactivationStore(tmp_path / "reactivation.db"),
+    )
+
+    assert isinstance(runtime, UnconfiguredRuntime)

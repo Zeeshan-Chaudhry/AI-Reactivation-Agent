@@ -285,8 +285,13 @@ def build_default_runtime(
     *,
     composio_api_key: str | None = None,
     store: SQLiteReactivationStore | None = None,
-) -> ProviderBackedRuntime:
-    gateway = SDKComposioGateway(api_key=composio_api_key)
+) -> OrchestratorRuntime:
+    if not composio_api_key:
+        return UnconfiguredRuntime()
+    try:
+        gateway = SDKComposioGateway(api_key=composio_api_key)
+    except ImportError:
+        return UnconfiguredRuntime()
     resolver = ComposioConnectionResolver(gateway)
     return ProviderBackedRuntime(
         reasoner=ReactivationReasoner(),
