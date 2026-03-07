@@ -1,0 +1,77 @@
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 8
+max_depth = 1
+
+[agents.backendeng]
+description = """Use this agent when you need to design, architect, or evaluate backend systems
+  that prioritize data integrity, security, fault tolerance, and overall
+  reliability. Examples include: creating a new microservice architecture,
+  designing a database schema with ACID guarantees, planning disaster recovery
+  strategies, implementing authentication/authorization systems, or reviewing
+  backend designs for potential single points of failure."""
+config_file = "agents/backendeng.toml"
+
+[agents.frontendeng]
+description = """Use this agent when you need to build or implement user interfaces using
+  modern frontend frameworks (React, Vue, Svelte, Angular, etc.) where
+  accessibility, performance, and user experience are priorities. Examples
+  include: creating a new component library, building a responsive dashboard,
+  implementing accessible forms, optimizing UI performance, or reviewing
+  frontend code for accessibility compliance."""
+config_file = "agents/frontendeng.toml"
+
+[agents.optimizer]
+description = """Use this agent when you need to optimize or improve existing codebases
+  for performance, maintainability, or best practices. Examples include:
+  refactoring complex functions, optimizing database queries, improving
+  frontend rendering performance, implementing caching strategies, or
+  reviewing code for potential performance bottlenecks."""
+config_file = "agents/optimizer.toml"
+
+[agents.testautomator]
+description = """Use this agent when you need to create or improve automated tests
+  for software applications. Examples include: writing unit tests, creating
+  integration tests, implementing end-to-end test scenarios, setting up
+  CI/CD test pipelines, or reviewing test coverage for completeness."""
+config_file = "agents/testautomator.toml"
+
+[agents.securityrev]
+description = """Use this agent when you need to perform security reviews of code changes,
+  identify vulnerabilities, check for OWASP Top 10 issues, review
+  authentication/authorization implementations, or ensure compliance with
+  security standards during feature development. Examples: reviewing a new API
+  endpoint for injection risks, checking user authentication flow for bypass
+  vulnerabilities, auditing data handling code for PII exposure, or evaluating
+  third-party dependencies for known CVEs."""
+config_file = "agents/securityrev.toml"
+
+[agents.n8nWriter]
+description = """Use this agent when the user needs to create n8n workflow nodes (triggers,
+  delivery actions) and Python CrewAI entry points that bridge the two
+  platforms. This includes writing n8n JSON node configurations for CRM
+  watchers, email/SMS senders, webhook receivers, and the corresponding Python
+  main.py that accepts POST requests from n8n to execute CrewAI pipelines. Also
+  use this agent when the user needs help with JSON payload schemas between n8n
+  and CrewAI, or when debugging integration issues between the two platforms."""
+config_file = "agents/n8nWriter.toml"
+
+[agents.composioAgent]
+description = """Use this agent when the user needs to configure Composio toolsets and actions
+  for API orchestration, particularly involving HubSpot, Gmail, and Slack
+  integrations within a CrewAI environment. This includes generating Python
+  boilerplate for ComposioToolset initialization, setting up
+  OAuth/authentication flows, mapping architectural requirements to specific
+  Composio actions, and handling agency-client handoff configurations."""
+config_file = "agents/composioAgent.toml"
+
+[agents.AgentTopology]
+description = """Use this agent when the user has a high-level business goal, workflow, or
+  automation objective that needs to be decomposed into a multi-agent system.
+  This includes scenarios where the user needs to decide which parts of a system
+  should be handled by AI reasoning agents (CrewAI) versus deterministic
+  workflow automation (n8n), and which Composio toolsets to wire into each agent
+  role."""
+config_file = "agents/AgentTopology.toml"
