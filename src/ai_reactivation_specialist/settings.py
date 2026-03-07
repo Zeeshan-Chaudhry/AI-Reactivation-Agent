@@ -16,6 +16,8 @@ class AppSettings(BaseSettings):
     app_host: str = "0.0.0.0"
     app_port: int = Field(default=8000, alias="PORT")
     app_log_level: str = "info"
+    composio_api_key: str | None = Field(default=None, alias="COMPOSIO_API_KEY")
+    model_name: str | None = Field(default=None, alias="MODEL")
     state_dir: Path = Path("./data")
     state_db_name: str = "reactivation.db"
 

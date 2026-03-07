@@ -45,11 +45,13 @@ class ComposioGateway(Protocol):
 
 
 class SDKComposioGateway:
-    def __init__(self) -> None:
+    def __init__(self, api_key: str | None = None) -> None:
         from composio import Composio
         from composio_crewai import CrewAIProvider
 
-        self._client = Composio(provider=CrewAIProvider())
+        self._client = Composio(api_key=api_key, provider=CrewAIProvider()) if api_key else Composio(
+            provider=CrewAIProvider()
+        )
         self._http_client = self._client.client
 
     def list_connected_accounts(self, user_id: str) -> list[ComposioConnectedAccount]:
@@ -60,7 +62,11 @@ class SDKComposioGateway:
         return [
             ComposioConnectedAccount(
                 id=getattr(item, "id", ""),
-                toolkit_slug=getattr(item, "toolkit_slug", ""),
+                toolkit_slug=getattr(
+                    item,
+                    "toolkit_slug",
+                    getattr(getattr(item, "toolkit", None), "slug", ""),
+                ),
                 status=getattr(item, "status", ""),
             )
             for item in getattr(response, "items", [])

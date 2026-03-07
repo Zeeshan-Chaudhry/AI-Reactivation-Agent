@@ -3,7 +3,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-from ai_reactivation_specialist.contracts import ReactivationResult
+from ai_reactivation_specialist.contracts import ReactivationAttempt, ReactivationResult
 
 
 class SQLiteReactivationStore:
@@ -74,3 +74,27 @@ class SQLiteReactivationStore:
             ).fetchall()
 
         return [ReactivationResult.model_validate_json(row[0]) for row in rows]
+
+    def last_result_for_contact(
+        self, tenant_id: str, contact_external_id: str
+    ) -> ReactivationResult | None:
+        results = self.list_results_for_contact(tenant_id, contact_external_id)
+        if not results:
+            return None
+        return results[-1]
+
+    def list_attempts_for_contact(
+        self, tenant_id: str, contact_external_id: str
+    ) -> list[ReactivationAttempt]:
+        results = self.list_results_for_contact(tenant_id, contact_external_id)
+        attempts: list[ReactivationAttempt] = []
+        for result in results:
+            attempts.append(
+                ReactivationAttempt(
+                    external_id=result.request_id,
+                    channel=result.recommended_channel,
+                    status=result.status,
+                    summary=result.message_brief,
+                )
+            )
+        return attempts

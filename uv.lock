@@ -12,6 +12,8 @@ name = "ai-reactivation-specialist"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "composio" },
+    { name = "composio-crewai" },
     { name = "crewai", extra = ["tools"] },
     { name = "fastapi" },
     { name = "pydantic-settings" },
@@ -20,6 +22,8 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "composio", specifier = "==0.11.2" },
+    { name = "composio-crewai", specifier = "==0.11.2" },
     { name = "crewai", extras = ["tools"], specifier = "==1.10.1" },
     { name = "fastapi", specifier = ">=0.135.1" },
     { name = "pydantic-settings", specifier = ">=2.10.1" },
@@ -507,6 +511,53 @@ wheels = [
 ]
 
 [[package]]
+name = "composio"
+version = "0.11.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "composio-client" },
+    { name = "json-schema-to-pydantic" },
+    { name = "openai" },
+    { name = "pydantic" },
+    { name = "pysher" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/17/03/80195bf66271bfe69ec742d4aedcc6adb1cda0fcf0e42feb895de4e1dfdb/composio-0.11.2.tar.gz", hash = "sha256:a175fe0628254fb0b1cb338c1a3be2d1b42f1478999f05e01f4af2660a523e63", size = 149050, upload-time = "2026-03-04T18:39:20.526Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5d/02/03c5c74725af28850f8396cd74edbdf3962614f58aeeb9c0ade75f02f332/composio-0.11.2-py3-none-any.whl", hash = "sha256:f7bdf07e22623dd394a16f3f05bc12461bb2e507377e302cc66b267bd00302e3", size = 98272, upload-time = "2026-03-04T18:39:01.825Z" },
+]
+
+[[package]]
+name = "composio-client"
+version = "1.27.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "anyio" },
+    { name = "distro" },
+    { name = "httpx" },
+    { name = "pydantic" },
+    { name = "sniffio" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/35/2d/5faddf107854a843137ee127946db3a738667948933e0903f1250e5e729a/composio_client-1.27.0.tar.gz", hash = "sha256:684d33a4e701f92d6d2cca1a66b638e509afb46263e9f13266673ee7c55efefe", size = 193444, upload-time = "2026-01-22T13:34:36.914Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/57/37/e121ef2986935d374e85ca74315a8bc7fd5208342cabbb6461a49be466a4/composio_client-1.27.0-py3-none-any.whl", hash = "sha256:45697bb0f8a29290271727d9c1a3233e859dc61c515e6669f59408843fa590f0", size = 210495, upload-time = "2026-01-22T13:34:35.311Z" },
+]
+
+[[package]]
+name = "composio-crewai"
+version = "0.11.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "composio" },
+    { name = "crewai" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c5/a1/f43edcae1bf4a02a42cb64abf78235cae6a1f845200e0664ef9e6ca75646/composio_crewai-0.11.2.tar.gz", hash = "sha256:f2422fb31aa67a8e0e87e46cc650201812433dc5d707a187cdb54c808c494b8c", size = 2239, upload-time = "2026-03-04T18:39:24.862Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/85/a1/13d41b1f77a780fda909c21dae814b3f52dc6503e1fcab49319d58007d0b/composio_crewai-0.11.2-py3-none-any.whl", hash = "sha256:d527afc3cf5ac5fbabc474a71f03568b633e5a3ce4ac8849d5d82545d63980ce", size = 2497, upload-time = "2026-03-04T18:39:06.524Z" },
+]
+
+[[package]]
 name = "crewai"
 version = "1.10.1"
 source = { registry = "https://pypi.org/simple" }
@@ -701,7 +752,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -1172,6 +1223,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7c/60/484ee009c1867ddc5ffe0ff2131b82e80bbf13fdb59f3d93834f98e56a9f/json_repair-0.25.3.tar.gz", hash = "sha256:4ee970581a05b0b258b749eb8bcac21de380edda97c3717a4edfafc519ec21a4", size = 20619, upload-time = "2024-07-10T13:42:18.977Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f0/9e/2ab68cc0ff030e1ef78329d7b933473d3ad2c7d0e66aede6a7c87f74753c/json_repair-0.25.3-py3-none-any.whl", hash = "sha256:f00b510dd21b31ebe72581bdb07e66381df2883d6f640c89605e482882c12b17", size = 12812, upload-time = "2024-07-10T13:42:16.918Z" },
+]
+
+[[package]]
+name = "json-schema-to-pydantic"
+version = "0.4.10"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b1/05/ce0ada3b13f5fee49520d800d8899fa950c7a5246c24997c10bee49f5791/json_schema_to_pydantic-0.4.10.tar.gz", hash = "sha256:d119b8ff90ccca7899da37e67d689551086614ccd0b79e7c8c9ea2ea7c780fe4", size = 55249, upload-time = "2026-03-03T21:05:52.583Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/1a/97568a08142b09bb79615c79db3fb484171430c19d11ddf019be248407b6/json_schema_to_pydantic-0.4.10-py3-none-any.whl", hash = "sha256:388a843b2f0b90a3ac3efd8cbc73bc604d74d32e6ee2f62fce3d3b3e8ba01af9", size = 17146, upload-time = "2026-03-03T21:05:51.103Z" },
 ]
 
 [[package]]
@@ -2707,6 +2770,16 @@ sdist = { url = "https://files.pythonhosted.org/packages/e7/82/28175b2414effca1c
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bd/24/12818598c362d7f300f18e74db45963dbcb85150324092410c8b49405e42/pyproject_hooks-1.2.0-py3-none-any.whl", hash = "sha256:9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913", size = 10216, upload-time = "2024-09-29T09:24:11.978Z" },
 ]
+
+[[package]]
+name = "pysher"
+version = "1.0.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+    { name = "websocket-client" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/12/a0/d0638470df605ce266991fb04f74c69ab1bed3b90ac3838e9c3c8b69b66a/Pysher-1.0.8.tar.gz", hash = "sha256:7849c56032b208e49df67d7bd8d49029a69042ab0bb45b2ed59fa08f11ac5988", size = 9071, upload-time = "2022-10-10T13:41:09.936Z" }
 
 [[package]]
 name = "python-dateutil"
