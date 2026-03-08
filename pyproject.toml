@@ -5,16 +5,17 @@ description = "AI-Reactivation-Specialist using crewAI"
 authors = [{ name = "Your Name", email = "you@example.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
-    "crewai[tools]==1.10.1"
+    "composio==0.11.2",
+    "composio-crewai==0.11.2",
+    "crewai[tools]==1.10.1",
+    "fastapi>=0.135.1",
+    "pydantic-settings>=2.10.1",
+    "uvicorn>=0.41.0",
 ]
 
 [project.scripts]
 ai_reactivation_specialist = "ai_reactivation_specialist.main:run"
-run_crew = "ai_reactivation_specialist.main:run"
-train = "ai_reactivation_specialist.main:train"
-replay = "ai_reactivation_specialist.main:replay"
-test = "ai_reactivation_specialist.main:test"
-run_with_trigger = "ai_reactivation_specialist.main:run_with_trigger"
+serve = "ai_reactivation_specialist.main:run"
 
 [build-system]
 requires = ["hatchling"]
