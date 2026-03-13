@@ -2,6 +2,22 @@
 
 This project is ready to run as a Dockerfile-based FastAPI application on Dokploy.
 
+## Docker Requirement Clarification
+
+You do not need Docker installed on your local machine just to deploy this app with Dokploy.
+
+What matters is:
+
+- Docker is available on the server Dokploy deploys to
+- or Dokploy is installed on a server that already has Docker working
+
+In practice for this project:
+
+- local machine Docker: optional
+- DigitalOcean droplet / Dokploy target server Docker: required
+
+Dokploy will build and run this repository using the server-side Docker engine from the repo's [Dockerfile](/F:/Personal/CrewAI/ai_reactivation_specialist/Dockerfile).
+
 The app entrypoint is:
 
 - `uvicorn ai_reactivation_specialist.main:app`
